@@ -1,0 +1,602 @@
+:root {
+    /* Base Colors & Typography */
+    --font-main: 'Inter', sans-serif;
+    --bg-dark: #0f172a;
+    --text-dark: #1e293b;
+    --text-light: #f8fafc;
+    --text-muted: #64748b;
+    --primary-color: #6366f1;
+    /* Indigo */
+    --primary-hover: #4f46e5;
+    --white: #ffffff;
+    --border-color: rgba(255, 255, 255, 0.2);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+    /* Card Dimensions */
+    --card-width: 350px;
+    --card-height: 550px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Animated Background --- */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: #0f172a;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: floatOrb 20s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: #4f46e5;
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: #ec4899;
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: #06b6d4;
+    top: 40%;
+    left: 40%;
+    opacity: 0.4;
+    animation-delay: -10s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, 40px) scale(1.1);
+    }
+}
+
+/* --- App Layout --- */
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--white);
+}
+
+.app-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.app-header p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Glassmorphism Panels --- */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.controls-section h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 1rem;
+}
+
+/* --- Form Controls --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #334155;
+    letter-spacing: 0.5px;
+}
+
+.sub-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input[type="text"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    transform: translateY(-1px);
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* --- Custom Controls --- */
+.control-grid {
+    display: flex;
+    gap: 1rem;
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.control-item {
+    flex: 1;
+    text-align: center;
+}
+
+.control-item span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.color-picker-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    height: 46px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+}
+
+.color-picker-wrapper input[type="color"] {
+    width: 150%;
+    height: 150%;
+    transform: translate(-25%, -25%);
+    border: none;
+    cursor: pointer;
+}
+
+/* --- Buttons --- */
+.btn-secondary {
+    background: white;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    border: none;
+    padding: 1.2rem;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* --- Preview Section --- */
+.preview-section {
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+    /* For 3D tilt if we added js, or just clear view */
+}
+
+.preview-wrapper {
+    animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.id-card {
+    width: var(--card-width);
+    height: var(--card-height);
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    /* transition: transform 0.4s ease, box-shadow 0.4s ease; */
+    /* Removed global transition to avoid conflict with scaling */
+
+    /* Dynamic Theme Support */
+    --theme-color: #3b82f6;
+}
+
+.id-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Internal Card Styling --- */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0 1rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-item .label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.detail-item .value {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+.qrcode-container {
+    padding: 0.8rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin: 0 auto;
+}
+
+/* --- Theme: Corporate --- */
+.style-corporate {
+    background: #ffffff;
+}
+
+.style-corporate .card-header {
+    height: 140px;
+    background: var(--theme-color);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.5rem;
+    align-items: center;
+}
+
+.style-corporate .logo-placeholder {
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.style-corporate .photo-container {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    margin: -75px auto 1rem;
+    background: white;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+.style-corporate .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center;
+}
+
+.style-corporate h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.5px;
+}
+
+.style-corporate .role {
+    display: inline-block;
+    background: #f1f5f9;
+    padding: 0.25rem 1rem;
+    border-radius: 20px;
+    color: var(--theme-color);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.style-corporate .card-footer {
+    margin-top: auto;
+    padding: 2rem;
+}
+
+/* --- Theme: College --- */
+.style-college {
+    background: #fff;
+    border: none;
+    --college-accent: #eab308;
+    /* Goldish */
+}
+
+.style-college::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid var(--theme-color);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.style-college .card-header {
+    height: 160px;
+    background: var(--theme-color);
+    color: white;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1.5rem;
+    font-family: serif;
+    /* Academic feel */
+}
+
+.style-college .logo-placeholder {
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--college-accent);
+    padding-bottom: 0.25rem;
+}
+
+.style-college .photo-container {
+    width: 140px;
+    height: 170px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: -90px auto 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+.style-college .photo-container img {
+    border-radius: 4px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.style-college h2 {
+    font-family: serif;
+    color: var(--theme-color);
+    font-size: 1.8rem;
+}
+
+.style-college .info-container {
+    position: relative;
+    z-index: 10;
+}
+
+/* --- Theme: Event --- */
+.style-event {
+    background: #111;
+    color: white;
+}
+
+.style-event::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.05) 50%, transparent 60%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.style-event .card-header {
+    height: 200px;
+    background: linear-gradient(180deg, var(--theme-color), #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    clip-path: ellipse(150% 100% at 50% 0%);
+}
+
+.style-event .photo-container {
+    width: 140px;
+    height: 140px;
+    border-radius: 24px;
+    /* Squircle */
+    border: 4px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    margin: -80px auto 1.5rem;
+    background: #000;
+    overflow: hidden;
+    position: relative;
+    z-index: 10;
+}
+
+.style-event h2 {
+    color: white;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.style-event .role {
+    color: var(--theme-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.style-event .detail-item .label {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.style-event .detail-item .value {
+    color: white;
+}
+
+.style-event .qrcode-container {
+    background: white;
+}
+
+/* Keep QR strictly white/black for contrast */

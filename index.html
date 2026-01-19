@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- html2canvas for generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-decoration">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>ID Card Generator</h1>
+            <p>Create professional ID cards in seconds.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="controls-section">
+                <!-- Main Details -->
+                <div class="card glass-panel">
+                    <h2>Details</h2>
+                    <form id="id-form">
+                        <div class="form-group">
+                            <label for="id-photo">Photo</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="id-photo" accept="image/*" hidden>
+                                <button type="button" class="btn-secondary" id="upload-btn">
+                                    <span class="icon">📷</span> Upload Image
+                                </button>
+                                <span id="file-name" class="file-name">No file chosen</span>
+                            </div>
+
+                            <!-- Photo Adjustments -->
+                            <div class="photo-controls" id="photo-controls" style="display:none; margin-top: 1rem;">
+                                <label class="sub-label">Photo Position & Zoom</label>
+                                <div class="control-grid">
+                                    <div class="control-item">
+                                        <span>Zoom</span>
+                                        <input type="range" id="photo-zoom" min="1" max="3" step="0.1" value="1">
+                                    </div>
+                                    <div class="control-item">
+                                        <span>X</span>
+                                        <input type="range" id="photo-x" min="-50" max="50" value="0">
+                                    </div>
+                                    <div class="control-item">
+                                        <span>Y</span>
+                                        <input type="range" id="photo-y" min="-50" max="50" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Unknown User" maxlength="25">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="id-number">ID Number</label>
+                            <input type="text" id="id-number" placeholder="ID-00000" maxlength="15">
+                        </div>
+
+                        <div class="form-group two-col">
+                            <div>
+                                <label for="department">Department</label>
+                                <input type="text" id="department" placeholder="General" maxlength="20">
+                            </div>
+                            <div>
+                                <label for="join-date">Join Date</label>
+                                <input type="text" id="join-date" placeholder="MM/YY" maxlength="5">
+                            </div>
+                        </div>
+
+                        <div class="form-group two-col">
+                            <div>
+                                <label for="blood-group">Blood Group</label>
+                                <select id="blood-group">
+                                    <option value="">-</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="accent-color">Accent Color</label>
+                                <div class="color-picker-wrapper">
+                                    <input type="color" id="accent-color" value="#3b82f6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="style-select">Card Style</label>
+                            <div class="select-wrapper">
+                                <select id="style-select">
+                                    <option value="corporate">Corporate (Minimal)</option>
+                                    <option value="college">College (Classic)</option>
+                                    <option value="event">Event (Vibrant)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="generate-btn" class="btn-primary">Generate & Download</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <!-- Wrapper for centering and scaling if needed -->
+                <div class="preview-wrapper">
+                    <!-- The Actual ID Card -->
+                    <div id="id-card" class="id-card style-corporate">
+                        <div class="card-header">
+                            <div class="logo-placeholder">LOGO</div>
+                            <div class="company-name">COMPANY NAME</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="photo-container">
+                                <img id="preview-photo"
+                                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect fill='%23eee' width='100' height='100'/%3E%3Ctext fill='%23aaa' x='50' y='50' text-anchor='middle' dy='.3em' font-family='sans-serif' font-size='12'%3EPhoto%3C/text%3E%3C/svg%3E"
+                                    alt="ID Photo">
+                            </div>
+                            <div class="info-container">
+                                <h2 id="preview-name">Unknown User</h2>
+                                <p class="role" id="preview-dept">General</p>
+
+                                <div class="details-grid">
+                                    <div class="detail-item">
+                                        <span class="label">ID No</span>
+                                        <span class="value" id="preview-id">ID-00000</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="label">Joined</span>
+                                        <span class="value" id="preview-joined">-</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="label">Blood Grp</span>
+                                        <span class="value" id="preview-blood">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div id="qrcode" class="qrcode-container"></div>
+                            <!-- Fallback/Static barcode if needed, but we'll prioritize QR -->
+                        </div>
+                        <!-- Decorative Elements -->
+                        <div class="accent-shape shape-1"></div>
+                        <div class="accent-shape shape-2"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
